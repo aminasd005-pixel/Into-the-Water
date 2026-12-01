@@ -1,0 +1,783 @@
+<!doctype html><html lang="de"><head><meta charset=utf8><title>Into the Water – Buchvorstellung</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: Nachtfluss. Vollbreite Baender in tiefem Blau, getrennt durch Wellenkanten, grosse Zitate als Atempausen, Nebel ueber dem Wasser, Figuren als Silhouetten-Abzeichen. Dunkel ist hier eine bewusste Entscheidung, daher nur ein Theme. */
+:root {
+  --bg: #08111A;
+  --surface: #0E2029;
+  --card: #132C39;
+  --ink: #DCE7E9;
+  --muted: #92A9B2;
+  --line: #1F3A48;
+  --accent: #6DB8C6;
+  --accent-ink: #06161B;
+  --good: #5CC795;
+  --bad: #E8847A;
+  --paper: #D6E2E5;
+  --c1: #E0B25A;
+  --c2: #E88AA0;
+  --c3: #8FC27E;
+  --c4: #B79BE0;
+  --c5: #7FB0DE;
+  --sil: #0A1419;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='32' viewBox='0 0 160 32'%3E%3Cpath d='M0 32V18Q20 4 40 18T80 18T120 18T160 18V32Z'/%3E%3C/svg%3E");
+  --font-display: "Gloock", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  padding-block: 0;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 10;
+}
+.wrap { max-width: 1040px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.mono { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Navigation */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar .wrap { display: flex; align-items: center; gap: 1.25rem; padding-block: 0.7rem; }
+.brand { font-family: var(--font-display); font-size: 1.15rem; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.links { display: flex; gap: 0.25rem; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; padding: 0.4rem 0.65rem; border-radius: 999px; white-space: nowrap;
+}
+.links a:hover { color: var(--ink); background: var(--card); }
+
+/* Kopf */
+section.hero { position: relative; overflow: hidden; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.hero::before, .hero::after {
+  content: ""; position: absolute; left: -30%; width: 160%; height: 70%; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 50%, rgba(160, 205, 215, 0.13), transparent 60%), radial-gradient(ellipse at 75% 40%, rgba(160, 205, 215, 0.09), transparent 55%);
+}
+.hero::before { top: -15%; animation: mist 38s ease-in-out infinite alternate; }
+.hero::after { bottom: -20%; animation: mist 52s ease-in-out infinite alternate-reverse; }
+@keyframes mist { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+@media (prefers-reduced-motion: reduce) { .hero::before, .hero::after { animation: none; } }
+.hero h1 { font-size: clamp(3rem, 10vw, 6.2rem); margin-top: 1rem; letter-spacing: -0.01em; }
+.byline { font-family: var(--font-display); font-size: clamp(1.25rem, 3vw, 1.7rem); color: var(--accent); margin-top: 0.75rem; }
+.lede { font-size: 1.2rem; margin-top: 1.5rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 0.7rem 1.25rem; border-radius: 6px; border: 1.5px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); display: inline-block;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+
+/* Wasserflaeche aus der Vogelperspektive */
+.scene {
+  position: relative; width: 100%; max-width: 440px; justify-self: center; aspect-ratio: 1 / 1;
+  border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--accent) 30%, #0A1820), transparent 62%),
+    color-mix(in srgb, var(--accent) 15%, #06101A);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: manipulation; }
+.scene .hint {
+  position: absolute; left: 0.9rem; bottom: 0.7rem; pointer-events: none;
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--paper); opacity: 0.85;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Abschnitte */
+section.block {
+  --band: var(--bg);
+  position: relative; padding-block: clamp(3rem, 7vw, 5.25rem);
+  background: radial-gradient(ellipse at 6% 100%, rgba(109, 184, 198, 0.07), transparent 55%), var(--band);
+}
+section.block.alt {
+  --band: var(--surface);
+  background: radial-gradient(ellipse at 92% 0%, rgba(109, 184, 198, 0.10), transparent 55%), var(--band);
+}
+section.block::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -31px; height: 32px; background: var(--band); pointer-events: none;
+  -webkit-mask: var(--wave) repeat-x bottom / 160px 32px; mask: var(--wave) repeat-x bottom / 160px 32px;
+}
+section.quote {
+  --band: #0B2C39;
+  padding-block: clamp(4rem, 11vw, 7.5rem);
+  background:
+    repeating-radial-gradient(circle at 88% 55%, transparent 0 46px, rgba(109, 184, 198, 0.12) 47px 48px),
+    linear-gradient(165deg, #0B2C39, #08161F);
+}
+.quote .mono { color: var(--accent); }
+.quote blockquote { margin: 1.1rem 0 0; }
+.quote blockquote p {
+  font-family: var(--font-display); font-size: clamp(2rem, 6.2vw, 4.4rem); line-height: 1.08;
+  max-width: 17em; text-wrap: balance; color: var(--ink);
+}
+.head .mono { color: var(--accent); }
+.rv { opacity: 0.35; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s ease; transition-delay: calc(var(--i, 0) * 70ms); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+.head { display: grid; gap: 0.9rem; margin-bottom: 2rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.copy { display: grid; gap: 1.1rem; }
+
+.file { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem 1.4rem; }
+.file h3 { font-size: 1.2rem; margin-bottom: 0.9rem; }
+.file dl { margin: 0; display: grid; }
+.file .row { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); gap: 0.25rem 1rem; padding-block: 0.6rem; border-top: 1px dotted var(--line); }
+.file dt { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 0.2rem; }
+.file dd { margin: 0; }
+
+.note { border-left: 3px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; color: var(--muted); max-width: 65ch; }
+.questions { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+.questions li { padding: 0.8rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; max-width: 65ch; }
+
+/* Figuren */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.card summary { list-style: none; cursor: pointer; display: block; }
+.card summary::-webkit-details-marker { display: none; }
+.portrait {
+  height: 214px; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--tone) 30%, var(--card)), var(--card) 74%);
+  border-bottom: 1px solid var(--line);
+}
+.fig { height: 170px; width: auto; display: block; transition: transform 0.35s ease; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45)); }
+.card:hover .fig { transform: scale(1.05); }
+.fig .bgc { fill: color-mix(in srgb, var(--tone) 30%, #E4ECEE); }
+.fig .ring { fill: none; stroke: var(--tone); stroke-width: 3.2; }
+.fig .sil { fill: var(--sil); }
+.fig .sil2 { fill: #2B424D; }
+.fig .t { fill: var(--tone); }
+.fig .g { fill: var(--c1); }
+.fig .p { fill: var(--paper); }
+.fig .st { fill: none; stroke: var(--tone); stroke-width: 3.2; stroke-linecap: round; }
+.fig .hl { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; opacity: 0.85; }
+.fig .wt { fill: var(--accent); fill-opacity: 0.6; }
+.fig .wlx { fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-opacity: 0.9; }
+.sum { display: grid; gap: 0.35rem; padding: 1.1rem 3.4rem 1.1rem 1.25rem; position: relative; }
+.sum .lead { color: var(--muted); }
+.sum::after {
+  content: "+"; position: absolute; right: 1.1rem; top: 1.05rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center;
+  border: 1.5px solid var(--tone); border-radius: 50%; color: var(--ink); font-weight: 600; line-height: 1;
+}
+.card[open] .sum::after { content: "\2212"; }
+.card .more { padding: 0 1.25rem 1.2rem; display: grid; gap: 0.7rem; }
+.card .more p { max-width: none; }
+
+/* Themen */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.tab {
+  font: inherit; font-weight: 600; cursor: pointer; padding: 0.55rem 1rem; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+}
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.panel { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.panel .copy h3 { margin-bottom: 0.2rem; }
+.ask { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem; display: grid; gap: 0.5rem; }
+.ask p { max-width: none; }
+
+/* Fazit */
+.verdict { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.col { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem 1.35rem; display: grid; gap: 0.7rem; align-content: start; }
+.col ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+.score { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+.meter { display: flex; gap: 6px; }
+.meter i { width: 2.6rem; height: 0.7rem; border-radius: 2px; background: var(--line); display: block; }
+.meter i.on { background: var(--accent); }
+.score strong { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; }
+
+/* Quiz */
+.quiz { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: clamp(1.1rem, 3vw, 2rem); max-width: 760px; }
+.quiz .prog { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.quiz .track { height: 4px; background: var(--line); border-radius: 2px; margin-block: 0.7rem 1.4rem; overflow: hidden; }
+.quiz .track span { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.3s; }
+.quiz h3 { font-size: 1.5rem; margin-bottom: 1.1rem; }
+.opts { display: grid; gap: 0.6rem; }
+.opt {
+  font: inherit; text-align: left; cursor: pointer; padding: 0.8rem 1rem; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.good { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
+.opt.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--bg)); }
+.fb { margin-top: 1rem; display: grid; gap: 1rem; justify-items: start; }
+.fb p { max-width: none; }
+.fb .v-good { color: var(--good); font-weight: 700; }
+.fb .v-bad { color: var(--bad); font-weight: 700; }
+.result { display: grid; gap: 1rem; justify-items: start; }
+.result .big { font-family: var(--font-display); font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1; }
+
+footer { padding-block: 2.5rem 3.5rem; color: var(--muted); font-size: 0.95rem; display: grid; gap: 0.3rem; }
+
+@media (max-width: 780px) {
+  .hero .wrap, .split, .panel { grid-template-columns: minmax(0, 1fr); }
+  .scene { max-width: 340px; justify-self: start; order: -1; }
+  .brand { display: none; }
+  .file .row { grid-template-columns: minmax(0, 1fr); }
+  .meter i { width: 2rem; }
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Into the Water</a>
+    <nav class="links" aria-label="Abschnitte">
+      <a href="#handlung">Handlung</a>
+      <a href="#figuren">Figuren</a>
+      <a href="#themen">Themen</a>
+      <a href="#fazit">Fazit</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="titel">
+    <div class="wrap">
+    <div>
+      <p class="mono">Buchvorstellung · Psychothriller · 2017</p>
+      <h1 id="titel">Into the Water</h1>
+      <p class="byline">von Paula Hawkins</p>
+      <p class="lede">In Beckford sind über Jahrhunderte Frauen im Fluss gestorben. Als Nel Abbott tot im Wasser gefunden wird, kommt ihre Schwester zurück in den Ort, den sie lange gemieden hat.</p>
+      <div class="cta">
+        <a class="btn" href="#handlung">Zur Handlung</a>
+        <a class="btn ghost" href="#quiz">Quiz starten</a>
+      </div>
+    </div>
+
+    <div class="scene">
+      <canvas id="pond" aria-hidden="true"></canvas>
+      <span class="hint" aria-hidden="true">Tippe aufs Wasser</span>
+    </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="handlung" aria-labelledby="h-handlung">
+    <div class="wrap">
+    <div class="head">
+      <p class="mono">Worum es geht</p>
+      <h2 id="h-handlung">Ein Fluss, der Geschichten bewahrt</h2>
+    </div>
+    <div class="split">
+      <div class="copy">
+        <p>Beckford ist eine kleine Stadt in Nordengland. Der Fluss macht dort eine Biegung und bildet eine tiefe Stelle, den Drowning Pool. Schon im 17. Jahrhundert wurde dort eine Frau, die man der Hexerei beschuldigte, ertränkt. Später starben immer wieder Frauen an dieser Stelle.</p>
+        <p>Nel Abbott schreibt ein Buch über diese Geschichte. Dann wird sie selbst tot im Fluss gefunden. Wenige Monate vorher ist die Schülerin Katie Whittaker an derselben Stelle gestorben, die beste Freundin von Nels Tochter Lena.</p>
+        <p>Nels Schwester Jules hatte jahrelang kaum Kontakt zu ihr. Jetzt zieht sie nach Beckford, um sich um Lena zu kümmern, und muss sich ihrer eigenen Erinnerung an Nel, an den Fluss und an die gemeinsame Kindheit stellen.</p>
+        <p class="note">Diese Seite verrät das Ende nicht. Alles, was hier steht, erfährst du in den ersten Kapiteln.</p>
+      </div>
+      <aside class="file" aria-label="Steckbrief">
+        <h3>Steckbrief</h3>
+        <dl>
+          <div class="row"><dt>Titel</dt><dd>Into the Water</dd></div>
+          <div class="row"><dt>Autorin</dt><dd>Paula Hawkins, britische Autorin, aufgewachsen in Simbabwe</dd></div>
+          <div class="row"><dt>Erschienen</dt><dd>2017, auf Englisch</dd></div>
+          <div class="row"><dt>Gattung</dt><dd>Psychothriller, Kriminalroman</dd></div>
+          <div class="row"><dt>Schauplatz</dt><dd>Beckford, fiktive Kleinstadt in Nordengland</dd></div>
+          <div class="row"><dt>Erzählweise</dt><dd>Wechselnde Perspektiven, dazu Auszüge aus Nels Manuskript</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="copy" style="margin-top: 2.5rem;">
+      <h3>Wie das Buch erzählt wird</h3>
+      <p>Die Kapitel wechseln zwischen vielen Figuren. Du erfährst immer nur das, was die jeweilige Person weiß oder wissen will. Dazu kommen Rückblicke und Textstellen aus Nels Manuskript. Deshalb widersprechen sich die Erzählstimmen, und du musst beim Lesen selbst entscheiden, wem du glaubst.</p>
+      <ul class="questions" aria-label="Leitfragen">
+        <li>Was geschah in der Nacht, in der Nel im Fluss starb?</li>
+        <li>Wie hängt ihr Tod mit Katies Tod zusammen?</li>
+        <li>Wer erzählt die Wahrheit, und wer erzählt seine Version?</li>
+      </ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="block quote" aria-label="Leitfrage">
+    <div class="wrap">
+      <p class="mono">Leitfrage</p>
+      <blockquote><p>Wer erzählt die Wahrheit, und wer erzählt seine Version?</p></blockquote>
+    </div>
+  </section>
+
+  <section class="block" id="figuren" aria-labelledby="h-figuren">
+    <div class="wrap">
+    <div class="head">
+      <p class="mono">Personen · antippen zum Aufklappen</p>
+      <h2 id="h-figuren">Wer in Beckford eine Rolle spielt</h2>
+    </div>
+    <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="themen" aria-labelledby="h-themen">
+    <div class="wrap">
+    <div class="head">
+      <p class="mono">Themen · Thema wählen</p>
+      <h2 id="h-themen">Worum es unter der Oberfläche geht</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Themen" id="tabs"></div>
+    <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block quote" aria-label="Motiv">
+    <div class="wrap">
+      <p class="mono">Motiv</p>
+      <blockquote><p>Der Fluss verbirgt, was in ihn hineinfällt, und bewahrt es zugleich.</p></blockquote>
+    </div>
+  </section>
+
+  <section class="block" id="fazit" aria-labelledby="h-fazit">
+    <div class="wrap">
+    <div class="head">
+      <p class="mono">Bewertung</p>
+      <h2 id="h-fazit">Mein Fazit</h2>
+    </div>
+    <div class="verdict">
+      <div class="col">
+        <h3>Das funktioniert</h3>
+        <ul>
+          <li>Der Fluss und die Kleinstadt wirken wie eigene Figuren und geben dem Buch seine düstere Stimmung.</li>
+          <li>Die vielen Stimmen zeigen, wie unterschiedlich Menschen dieselben Ereignisse erinnern.</li>
+          <li>Das Thema, wie ein Ort mit „unbequemen“ Frauen umgeht, bleibt nach dem Lesen im Kopf.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Das fällt schwer</h3>
+        <ul>
+          <li>Am Anfang tauchen sehr viele Namen auf, und es dauert, bis man sie sicher auseinanderhält.</li>
+          <li>Der Wechsel zwischen den Perspektiven bremst manchmal das Tempo.</li>
+          <li>Wer einen schnellen Thriller wie „Girl on the Train“ erwartet, bekommt ein langsameres Buch.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="score">
+      <span class="mono">Meine Wertung</span>
+      <div class="meter" role="img" aria-label="4 von 5">
+        <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+      </div>
+      <strong>4 von 5</strong>
+    </div>
+    <p style="margin-top: 1rem;">Empfohlen für alle, die Kriminalromane mit vielen Perspektiven und einer starken Atmosphäre mögen und sich beim Lesen Zeit nehmen.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="quiz" aria-labelledby="h-quiz">
+    <div class="wrap">
+    <div class="head">
+      <p class="mono">Quiz · 7 Fragen</p>
+      <h2 id="h-quiz">Wie gut kennst du Beckford?</h2>
+    </div>
+    <div class="quiz" id="quiz-box" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <span>Buchvorstellung zu Paula Hawkins: Into the Water (2017).</span>
+    <span>Diese Seite enthält keine Spoiler zum Ende des Romans.</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  /* Teich aus der Vogelperspektive: Tropfen fallen, Wellenringe breiten sich aus */
+  (function pond() {
+    var cv = document.getElementById("pond");
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    var W = 0, H = 0, drops = [], nextAt = 0, rafId = 0, col = { a: "#1D5C69", p: "#FBFDFD", g: "#B7791F" };
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function readColors() {
+      var s = getComputedStyle(document.documentElement);
+      col.a = s.getPropertyValue("--accent").trim() || col.a;
+      col.p = s.getPropertyValue("--paper").trim() || col.p;
+      col.g = s.getPropertyValue("--c1").trim() || col.g;
+    }
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = Math.max(1, Math.round(W * dpr));
+      cv.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function spawn(x, y, t0) {
+      var base = Math.min(W, H);
+      drops.push({
+        x: x, y: y, t0: t0,
+        fall: 0.5 + Math.random() * 0.3,
+        max: base * (0.24 + Math.random() * 0.22),
+        life: 3.2 + Math.random() * 1.2,
+        seed: Math.random() * 6.28,
+        big: 0.7 + Math.random() * 0.6
+      });
+    }
+    function spawnRandom(t0) {
+      spawn(W * (0.12 + Math.random() * 0.76), H * (0.12 + Math.random() * 0.76), t0);
+    }
+
+    function blobs(now) {
+      for (var i = 0; i < 4; i++) {
+        var bx = W * (0.5 + 0.38 * Math.sin(now / 5200 + i * 1.9));
+        var by = H * (0.5 + 0.36 * Math.cos(now / 6100 + i * 2.7));
+        var br = W * (0.28 + 0.06 * Math.sin(now / 3300 + i));
+        var g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+        g.addColorStop(0, col.p); g.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.globalAlpha = 0.09;
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.2832); ctx.fill();
+      }
+      var mx = W * (0.76 + 0.02 * Math.sin(now / 2600)), my = H * 0.2;
+      var mg = ctx.createRadialGradient(mx, my, 0, mx, my, W * 0.2);
+      mg.addColorStop(0, col.g); mg.addColorStop(1, "rgba(224,178,90,0)");
+      ctx.globalAlpha = 0.22; ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(mx, my, W * 0.2, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    function drawDrop(d, now) {
+      var age = (now - d.t0) / 1000;
+      if (age < 0) return true;
+      if (age < d.fall) {
+        /* Tropfen faellt von der Kamera weg: er wird kleiner */
+        var p = age / d.fall, e = p * p;
+        var r = (11 * d.big) * (1 - e) + 3.4 * e;
+        ctx.globalAlpha = 0.55 + 0.4 * p;
+        ctx.fillStyle = col.p;
+        ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = col.a;
+        ctx.beginPath(); ctx.arc(d.x + r * 0.28, d.y + r * 0.28, r * 0.5, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = 1;
+        return true;
+      }
+      var t = age - d.fall;
+      if (t > d.life) return false;
+      var u = t / d.life;
+      /* Aufprall */
+      if (t < 0.16) {
+        ctx.globalAlpha = 1 - t / 0.16;
+        ctx.fillStyle = col.p;
+        ctx.beginPath(); ctx.arc(d.x, d.y, 4 + t * 90, 0, 6.2832); ctx.fill();
+      }
+      /* Wellenringe */
+      for (var k = 0; k < 4; k++) {
+        var tk = t - k * 0.2;
+        if (tk <= 0) continue;
+        var uk = tk / d.life;
+        if (uk >= 1) continue;
+        var rr = d.max * Math.pow(uk, 0.6);
+        var al = Math.pow(1 - uk, 1.7) * (1 - k * 0.2);
+        var lw = (3 - k * 0.55) * (1 - uk * 0.45);
+        if (k === 0) {
+          ctx.globalAlpha = al * 0.1;
+          ctx.fillStyle = col.p;
+          ctx.beginPath(); ctx.arc(d.x, d.y, rr, 0, 6.2832); ctx.fill();
+        }
+        ctx.lineWidth = lw;
+        ctx.globalAlpha = al * 0.9;
+        ctx.strokeStyle = col.p;
+        ctx.beginPath(); ctx.arc(d.x, d.y, rr, 0, 6.2832); ctx.stroke();
+        ctx.lineWidth = lw * 0.8;
+        ctx.globalAlpha = al * 0.55;
+        ctx.strokeStyle = col.a;
+        ctx.beginPath(); ctx.arc(d.x, d.y, Math.max(0, rr - lw - 1), 0, 6.2832); ctx.stroke();
+      }
+      /* Spritzer */
+      if (t < 0.55) {
+        var q = t / 0.55;
+        ctx.fillStyle = col.p;
+        for (var i = 0; i < 7; i++) {
+          var an = d.seed + i * (6.2832 / 7);
+          var dist = (14 + (i % 3) * 7) * Math.sqrt(q) * d.big * 1.5;
+          ctx.globalAlpha = (1 - q) * 0.9;
+          ctx.beginPath(); ctx.arc(d.x + Math.cos(an) * dist, d.y + Math.sin(an) * dist, 2.2 - q * 1.2, 0, 6.2832); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      return true;
+    }
+
+    function frame(now) {
+      ctx.clearRect(0, 0, W, H);
+      blobs(now);
+      if (now >= nextAt) {
+        spawnRandom(now);
+        if (Math.random() < 0.3) spawnRandom(now + 120 + Math.random() * 300);
+        nextAt = now + 450 + Math.random() * 750;
+      }
+      drops = drops.filter(function (d) { return drawDrop(d, now); });
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function seed(now) {
+      /* Erster Eindruck: schon beim Laden sind Ringe zu sehen */
+      var offs = [2.1, 1.3, 0.55];
+      for (var i = 0; i < offs.length; i++) spawnRandom(now - (0.7 + offs[i]) * 1000);
+    }
+
+    resize(); readColors();
+    var t0 = performance.now();
+    seed(t0);
+    if (reduce) {
+      ctx.clearRect(0, 0, W, H);
+      blobs(t0);
+      drops.forEach(function (d) { drawDrop(d, t0); });
+    } else {
+      nextAt = t0 + 300;
+      rafId = requestAnimationFrame(frame);
+    }
+    var rz;
+    window.addEventListener("resize", function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () { resize(); if (reduce) { ctx.clearRect(0, 0, W, H); drops.forEach(function (d) { drawDrop(d, t0); }); } }, 120);
+    });
+    /* Theme-Wechsel: Farben neu lesen */
+    setInterval(readColors, 1500);
+    cv.addEventListener("pointerdown", function (e) {
+      var r = cv.getBoundingClientRect();
+      var now = performance.now();
+      spawn(e.clientX - r.left, e.clientY - r.top, now);
+      if (reduce) { ctx.clearRect(0, 0, W, H); drops.forEach(function (d) { drawDrop(d, now + 900); }); }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { cancelAnimationFrame(rafId); }
+      else if (!reduce) { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); }
+    });
+  })();
+
+  /* Figuren als Silhouetten-Abzeichen, gesichtslos */
+  var H = '<circle class="sil" cx="50" cy="44" r="15"/>';
+  var S = '<path class="sil" d="M12 100 Q14 62 50 58 Q86 62 88 100Z"/>';
+  var H2 = '<circle class="sil2" cx="50" cy="44" r="14"/>';
+  var BUILD = {
+    jules: function () {
+      return '<ellipse class="sil" cx="50" cy="46" rx="21" ry="24"/>' + S + H2 + '<path class="t" d="M38 60 L50 80 L62 60Z"/>' +
+        '<path class="st" d="M66 62 L82 96"/><rect class="g" x="70" y="80" width="22" height="16" rx="4"/>';
+    },
+    nel: function () {
+      return '<g opacity="0.8"><path class="sil" d="M32 44 C30 22 70 22 68 44 L72 80 L28 80Z"/>' + S + H2 + '<path class="t" d="M38 60 L50 78 L62 60Z"/></g>' +
+        '<rect class="wt" x="0" y="72" width="100" height="40"/><path class="wlx" d="M0 72 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>';
+    },
+    lena: function () {
+      return '<path class="sil" d="M56 32 C82 26 88 60 70 72 C74 54 66 44 58 44Z"/>' + H + S +
+        '<path class="st" d="M36 60 L40 100 M64 60 L60 100"/><path class="t" d="M38 40 Q50 30 62 40 Q50 36 38 40Z"/>';
+    },
+    katie: function () {
+      return '<path class="sil" d="M32 44 C30 20 70 20 68 44 L74 92 L26 92Z"/>' + S + H2 +
+        '<path class="t" d="M38 60 L50 78 L62 60Z"/><path class="p" d="M46 60 L50 70 L54 60Z"/>' +
+        '<path class="g" d="M62 28 l10 -6 v14z M62 28 l-5 -5 v10z"/>';
+    },
+    sean: function () {
+      return H + S + '<path class="t" d="M32 40 Q33 18 50 18 Q67 18 68 40Z"/><rect class="t" x="28" y="37" width="44" height="6" rx="3"/>' +
+        '<circle class="g" cx="50" cy="26" r="3.2"/><path class="g" d="M44 58 L50 70 L56 58Z"/><path class="g" d="M60 72 h9 v9 l-4.5 4 l-4.5 -4z"/>';
+    },
+    nickie: function () {
+      return H + S + '<path class="t" d="M30 42 Q31 16 50 16 Q69 16 70 42 L76 56 Q50 44 24 56Z"/><circle class="t" cx="74" cy="40" r="6"/>' +
+        '<ellipse class="g" cx="50" cy="61" rx="18" ry="7"/>' +
+        '<circle class="g" cx="50" cy="94" r="19"/><path class="hl" d="M40 88 q4 -7 12 -8"/>';
+    },
+    libby: function () {
+      return H + S + '<path class="p" d="M26 74 Q50 60 74 74 L70 90 Q50 78 30 90Z"/>' +
+        '<path class="p" d="M33 46 C30 17 70 17 67 46 L68 56 C62 37 38 37 32 56Z"/>';
+    }
+  };
+
+  var CARDS = [
+    { id: "jules", tone: "var(--accent)", role: "Hauptfigur", name: "Jules Abbott", lead: "Nels Schwester",
+      text: ["Jules kommt nach Nels Tod zurück nach Beckford. Zwischen den Schwestern gab es lange Streit und Schweigen. Jules muss sich um Lena kümmern und gleichzeitig herausfinden, wer ihre Schwester war.",
+             "Sie steht für das Thema Erinnerung: Ihre Sicht auf die gemeinsame Vergangenheit passt nicht zu dem, was andere erzählen."] },
+    { id: "nel", tone: "var(--muted)", role: "Die Tote", name: "Nel Abbott", lead: "Autorin des Buchprojekts über den Fluss",
+      text: ["Nel recherchiert die Geschichte der Frauen, die im Drowning Pool starben. Sie ist tot, aber im ganzen Roman anwesend, durch ihre Texte und durch das, was andere über sie sagen.",
+             "Im Ort ist sie nicht beliebt. Ihr Projekt stört viele, die lieber schweigen."] },
+    { id: "lena", tone: "var(--c2)", role: "Die Tochter", name: "Lena", lead: "Teenagerin, Nels Tochter",
+      text: ["Lena hat innerhalb weniger Monate ihre beste Freundin und ihre Mutter verloren. Sie spricht kaum und zieht sich zurück. Was sie weiß, bleibt lange offen.",
+             "Mit Jules verbindet sie anfangs vor allem Misstrauen."] },
+    { id: "katie", tone: "var(--c1)", role: "Der erste Todesfall", name: "Katie Whittaker", lead: "Schülerin, Lenas beste Freundin",
+      text: ["Katie stirbt wenige Monate vor Nel im Drowning Pool. Ob es ein Unfall war oder etwas anderes, ist eine der Fragen, die den Roman antreiben.",
+             "Nel hatte über Katies Tod geschrieben, was dem Ort nicht gefiel."] },
+    { id: "sean", tone: "var(--c5)", role: "Die Ermittlung", name: "Sean Townsend", lead: "Detective Inspector der Polizei",
+      text: ["Er leitet die Ermittlungen zu Nels Tod. In einer Stadt, in der jeder jeden kennt, ist es für ihn schwer, Abstand zu den Menschen zu halten, gegen die er ermittelt.",
+             "Ihm zur Seite arbeitet die junge Polizistin Erin Morgan."] },
+    { id: "nickie", tone: "var(--c4)", role: "Die Hellseherin", name: "Nickie Sage", lead: "Bewohnerin von Beckford",
+      text: ["Nickie sagt von sich, sie könne Kontakt zu den Toten aufnehmen und spüre die Frauen im Fluss. Manche halten sie für verrückt, andere hören ihr zu.",
+             "Sie bringt das Übernatürliche in einen Roman, der sonst sehr realistisch erzählt."] },
+    { id: "libby", tone: "var(--c3)", role: "Aus der Geschichte", name: "Libby Seeton", lead: "Als Hexe beschuldigt, im 17. Jahrhundert",
+      text: ["Libby Seeton ist die älteste Geschichte des Flusses. Sie zeigt, wie früh Frauen in Beckford für unbequem erklärt und bestraft wurden."] }
+  ];
+  var cardsEl = document.getElementById("cards");
+  if (cardsEl) {
+    cardsEl.innerHTML = CARDS.map(function (c) {
+      var svg = '<svg class="fig" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="k-' + c.id + '"><circle cx="50" cy="50" r="46"/></clipPath></defs>' +
+        '<circle class="bgc" cx="50" cy="50" r="46"/><g clip-path="url(#k-' + c.id + ')">' + BUILD[c.id]() + '</g><circle class="ring" cx="50" cy="50" r="46"/></svg>';
+      return '<details class="card" style="--tone:' + c.tone + ';">' +
+        '<summary><div class="portrait" aria-hidden="true">' + svg + '</div>' +
+        '<div class="sum"><span class="mono">' + c.role + '</span><h3>' + c.name + '</h3><span class="lead">' + c.lead + '</span></div></summary>' +
+        '<div class="more">' + c.text.map(function (t) { return '<p>' + t + '</p>'; }).join("") + '</div></details>';
+    }).join("");
+  }
+
+  /* Themen */
+  var themes = [
+    { id: "erinnerung", t: "Erinnerung und Wahrheit",
+      p: ["Jules und Nel haben dieselbe Kindheit erlebt, erinnern sich aber verschieden daran. Das Buch zeigt, wie jeder Mensch sich eine eigene Version der Vergangenheit baut.",
+          "Weil so viele Figuren erzählen, ist am Ende nichts sicher, was nur eine Person behauptet."],
+      a: "Kann man einer Erzählerin glauben, die sich selbst schützen will?" },
+    { id: "frauen", t: "Frauen und Schuld",
+      p: ["Seit Jahrhunderten gelten die Frauen, die im Fluss gestorben sind, in Beckford als schwierig oder als selbst schuld. Nels Buchprojekt greift genau das an.",
+          "Hawkins zeigt, wie eine Gemeinschaft Opfer zu Verantwortlichen macht und damit eigene Fehler verdeckt."],
+      a: "Warum lässt sich so ein Denken über Generationen halten?" },
+    { id: "familie", t: "Familie und Entfremdung",
+      p: ["Schwestern, Mutter und Tochter, Vater und Sohn: Fast jede Beziehung im Buch ist von Schweigen und Misstrauen belastet.",
+          "Jules kehrt zu ihrer Nichte zurück und muss lernen, mit einem Menschen zu leben, den sie kaum kennt."],
+      a: "Was verbindet Menschen, die sich lange nicht gesprochen haben?" },
+    { id: "schweigen", t: "Schweigen in der Kleinstadt",
+      p: ["In Beckford kennt jeder jeden. Gerade deshalb wird vieles nicht ausgesprochen, weil man weiter miteinander leben muss.",
+          "Das Schweigen schützt manche. Anderen kostet es die Glaubwürdigkeit oder sogar das Leben."],
+      a: "Wann ist Schweigen Rücksicht, und wann wird es zur Schuld?" },
+    { id: "wasser", t: "Wasser als Symbol",
+      p: ["Der Fluss verbirgt, was in ihn hineinfällt, und bewahrt es zugleich. So wird er zum Bild für Erinnerung und für Dinge, die man nicht ans Licht lassen will.",
+          "Der Titel Into the Water nennt dieses Motiv schon vor der ersten Seite."],
+      a: "Welche Bilder zum Wasser fallen dir beim Lesen auf?" }
+  ];
+  var tabs = document.getElementById("tabs");
+  var panel = document.getElementById("panel");
+  function showTheme(id) {
+    var th = themes.filter(function (x) { return x.id === id; })[0];
+    Array.prototype.forEach.call(tabs.children, function (b) {
+      b.setAttribute("aria-selected", b.dataset.id === id ? "true" : "false");
+    });
+    panel.innerHTML =
+      '<div class="copy"><h3>' + th.t + '</h3><p>' + th.p[0] + '</p><p>' + th.p[1] + '</p></div>' +
+      '<div class="ask"><span class="mono">Zum Nachdenken</span><p>' + th.a + '</p></div>';
+  }
+  themes.forEach(function (th) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.id = "tab-" + th.id;
+    b.setAttribute("role", "tab"); b.dataset.id = th.id; b.textContent = th.t;
+    b.addEventListener("click", function () { showTheme(th.id); });
+    tabs.appendChild(b);
+  });
+  showTheme(themes[0].id);
+
+  /* Quiz */
+  var Q = [
+    { q: "Wer hat „Into the Water“ geschrieben?", o: ["Gillian Flynn", "Paula Hawkins", "Tana French", "Ruth Ware"], a: 1,
+      e: "Paula Hawkins ist eine britische Autorin. Der Roman erschien 2017." },
+    { q: "Wie heißt die Kleinstadt, in der der Roman spielt?", o: ["Beckford", "Ashworth", "Millbrook", "Redcastle"], a: 0,
+      e: "Beckford ist ein erfundener Ort in Nordengland." },
+    { q: "Wie heißt die tiefe Stelle im Fluss, an der seit Jahrhunderten Frauen starben?", o: ["Mill Pond", "Witch’s Bay", "Drowning Pool", "Dead Man’s Lake"], a: 2,
+      e: "Der Drowning Pool ist der zentrale Ort des Romans." },
+    { q: "Welcher frühere Roman machte Paula Hawkins weltberühmt?", o: ["The Girl on the Train", "Gone Girl", "Big Little Lies", "The Silent Patient"], a: 0,
+      e: "„The Girl on the Train“ erschien 2015 und war ein internationaler Bestseller." },
+    { q: "In welchem Verhältnis stehen Jules und Nel zueinander?", o: ["Mutter und Tochter", "Freundinnen", "Schwestern", "Kolleginnen"], a: 2,
+      e: "Jules ist Nels Schwester. Nach Nels Tod kümmert sie sich um Lena." },
+    { q: "Woran arbeitete Nel Abbott vor ihrem Tod?", o: ["An einem Buch über den Fluss und die Frauen, die dort starben", "An einem Reiseführer", "An ihrer Doktorarbeit", "An einem Kinderbuch"], a: 0,
+      e: "Nels Projekt über die Geschichte des Drowning Pool stört viele im Ort." },
+    { q: "Wie wird der Roman erzählt?", o: ["Nur aus Sicht von Jules", "Aus der Sicht eines Polizisten", "Mit wechselnden Perspektiven vieler Figuren", "Als Briefwechsel"], a: 2,
+      e: "Viele Figuren kommen zu Wort, dazu Auszüge aus Nels Manuskript." }
+  ];
+  var box = document.getElementById("quiz-box");
+  var i = 0, score = 0;
+
+  function question() {
+    var cur = Q[i];
+    var html =
+      '<div class="prog"><span class="mono">Frage ' + (i + 1) + ' von ' + Q.length + '</span><span class="mono">Punkte: ' + score + '</span></div>' +
+      '<div class="track"><span style="width:' + (i / Q.length * 100) + '%"></span></div>' +
+      '<h3>' + cur.q + '</h3><div class="opts">';
+    cur.o.forEach(function (o, k) {
+      html += '<button type="button" class="opt" data-k="' + k + '">' + o + '</button>';
+    });
+    html += '</div><div class="fb" id="fb"></div>';
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll(".opt"), function (b) {
+      b.addEventListener("click", function () { answer(parseInt(b.dataset.k, 10)); });
+    });
+  }
+
+  function answer(k) {
+    var cur = Q[i];
+    var btns = box.querySelectorAll(".opt");
+    Array.prototype.forEach.call(btns, function (b, idx) {
+      b.disabled = true;
+      if (idx === cur.a) b.classList.add("good");
+      else if (idx === k) b.classList.add("bad");
+    });
+    var ok = k === cur.a;
+    if (ok) score++;
+    var last = i === Q.length - 1;
+    var fb = document.getElementById("fb");
+    fb.innerHTML =
+      '<p><span class="' + (ok ? "v-good" : "v-bad") + '">' + (ok ? "Richtig." : "Nicht ganz.") + '</span> ' + cur.e + '</p>' +
+      '<button type="button" class="btn" id="next">' + (last ? "Ergebnis ansehen" : "Nächste Frage") + '</button>';
+    document.getElementById("next").addEventListener("click", function () {
+      if (last) result(); else { i++; question(); }
+    });
+    document.getElementById("next").focus();
+  }
+
+  function result() {
+    var msg = score === Q.length ? "Alles richtig. Du kennst Beckford besser als die Polizei."
+      : score >= 5 ? "Stark. Du hast gut aufgepasst."
+      : score >= 3 ? "Solide Grundlage. Ein Blick in die Figuren hilft."
+      : "Lies die Abschnitte oben noch einmal und versuche es erneut.";
+    box.innerHTML =
+      '<div class="result"><span class="mono">Ergebnis</span><span class="big">' + score + ' von ' + Q.length + '</span>' +
+      '<p>' + msg + '</p><button type="button" class="btn" id="again">Quiz wiederholen</button></div>';
+    document.getElementById("again").addEventListener("click", function () { i = 0; score = 0; question(); });
+  }
+
+  question();
+
+  /* Einblenden beim Scrollen: Inhalte sind sichtbar und gleiten nur leicht ein */
+  (function reveal() {
+    if (!("IntersectionObserver" in window)) return;
+    var sels = [".head", ".file", ".split > .copy", "section > .wrap > .copy", ".questions li", ".card", ".col", ".score", ".quiz", ".tabs", ".panel", ".quote .mono", ".quote blockquote"];
+    var els = [];
+    sels.forEach(function (s) {
+      Array.prototype.forEach.call(document.querySelectorAll(s), function (el) {
+        if (els.indexOf(el) < 0) els.push(el);
+      });
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el) {
+      var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty("--i", String(Math.min(sib, 6)));
+      el.classList.add("rv");
+      io.observe(el);
+    });
+  })();
+
+})();
+</script>
+
+</body></html>
